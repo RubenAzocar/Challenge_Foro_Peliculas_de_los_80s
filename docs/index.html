@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ForoHub | 80s Cinema Edition</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Navigation will be injected here -->
+        <nav id="main-nav" style="display: none;">
+            <div class="container" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                <div class="logo">
+                    <h2 style="font-size: 1.5rem;">ForoHub 80s</h2>
+                </div>
+                <div class="nav-links" id="guest-nav" style="display: none;">
+                    <a href="#" class="nav-link" id="nav-guest-home">Inicio</a>
+                    <a href="#" class="nav-link show-login-btn">Iniciar Sesión</a>
+                    <a href="#" class="nav-link show-register-btn" style="color: var(--neon-pink);">Registrarse</a>
+                </div>
+                <div class="nav-links" id="auth-nav" style="display: none;">
+                    <a href="#" class="nav-link" id="nav-home">Inicio</a>
+                    <a href="#" class="nav-link" id="nav-new-topic">Nuevo Tópico</a>
+                    <a href="#" class="nav-link" id="logout-btn">Salir</a>
+                </div>
+            </div>
+        </nav>
+
+        <div class="container">
+            <!-- Guest View (Splash Page) -->
+            <section id="guest-view">
+                <header>
+                    <h1 class="pulse" style="font-size: 4rem;">FOROHUB 80s</h1>
+                    <h2 style="font-size: 1.5rem; margin-bottom: 3rem;">La Resistencia del Cine Retro</h2>
+                </header>
+                <div class="glass-panel" style="max-width: 600px; margin: 0 auto; padding: 3rem; border: 1px solid var(--neon-cyan);">
+                    <p style="font-size: 1.3rem; margin-bottom: 2.5rem; line-height: 1.6;">
+                        Únete a la comunidad más apasionada por los clásicos de los ochenta. Comparte tus reseñas sobre Blade Runner, Regreso al Futuro y más.
+                    </p>
+                    <div style="display: flex; flex-direction: column; gap: 1rem;">
+                        <button id="show-login-btn" class="btn btn-primary show-login-btn" style="font-size: 1.2rem; padding: 1rem;">Iniciar Sesión</button>
+                        <button id="show-register-btn" class="btn btn-secondary show-register-btn" style="font-size: 1.2rem; padding: 1rem; border-color: var(--neon-pink); color: var(--neon-pink);">Registrarse</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Auth View (Login Form Only) -->
+            <section id="auth-view" style="display: none;">
+                <header>
+                    <h1 style="font-size: 2.5rem; color: var(--neon-cyan);">ACCESO</h1>
+                </header>
+                <div class="auth-form">
+                    <h2 style="margin-bottom: 2rem; text-align: center;">Iniciar Sesión</h2>
+                    <form id="login-form">
+                        <div class="form-group">
+                            <label for="email">E-mail de Acceso</label>
+                            <input type="email" id="email" required placeholder="admin@forohub.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="password">Contraseña</label>
+                            <input type="password" id="password" required placeholder="admin123">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Entrar al Sistema</button>
+                        <button type="button" class="btn btn-secondary back-to-guest" style="margin-top: 0.5rem; width: 100%;">Volver</button>
+                    </form>
+                    <p id="auth-error" style="color: var(--neon-pink); margin-top: 1rem; text-align: center; display: none;"></p>
+                </div>
+            </section>
+
+            <!-- Register View (Register Form Only) -->
+            <section id="register-view" style="display: none;">
+                <header>
+                    <h1 style="font-size: 2.5rem; color: var(--neon-pink);">RECLUTAMIENTO</h1>
+                </header>
+                <div class="auth-form" style="max-width: 500px;">
+                    <h2 style="margin-bottom: 2rem; text-align: center;">Registrarse</h2>
+                    <form id="register-form">
+                        <div class="form-group">
+                            <label for="reg-name">Nombre Completo</label>
+                            <input type="text" id="reg-name" required placeholder="Marty McFly">
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-email">E-mail</label>
+                            <input type="email" id="reg-email" required placeholder="marty@future.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-password">Contraseña</label>
+                            <input type="password" id="reg-password" required placeholder="Mínimo 6 caracteres">
+                        </div>
+                        <div style="display: flex; gap: 1rem;">
+                            <div class="form-group" style="flex: 1;">
+                                <label for="reg-country">País</label>
+                                <input type="text" id="reg-country" required placeholder="USA">
+                            </div>
+                            <div class="form-group" style="flex: 1;">
+                                <label for="reg-gender">Género</label>
+                                <select id="reg-gender" required style="width: 100%; background: rgba(0,0,0,0.5); border: 1px solid var(--neon-pink); color: white; padding: 0.8rem; border-radius: 4px;">
+                                    <option value="">Selecciona...</option>
+                                    <option value="Masculino">Masculino</option>
+                                    <option value="Femenino">Femenino</option>
+                                    <option value="Otro">Otro/Prefiero no decir</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-reason">¿Por qué quieres unirte?</label>
+                            <textarea id="reg-reason" rows="3" required placeholder="Cuéntanos tu película favorita de los 80..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="background: var(--neon-pink); border-color: var(--neon-pink);">Crear Cuenta</button>
+                        <button type="button" class="btn btn-secondary back-to-guest" style="margin-top: 0.5rem; width: 100%;">Volver</button>
+                    </form>
+                    <p id="reg-message" style="margin-top: 1rem; text-align: center; display: none;"></p>
+                </div>
+            </section>
+
+            <!-- Home View (Topics List) -->
+            <section id="home-view" style="display: none;">
+                <header id="home-landing">
+                    <h1 style="font-size: 3.5rem; color: var(--neon-green); text-shadow: var(--green-glow); margin-bottom: 1rem;">
+                        El mejor lugar para hablar de cine retro
+                    </h1>
+                    <div class="glass-panel" style="margin-bottom: 2rem; padding: 2rem; border: 1px solid var(--neon-green);">
+                        <p style="font-size: 1.2rem; line-height: 1.6; color: var(--text-color);">
+                            Bienvenido a la resistencia cinematográfica. Este es un espacio dedicado a los clásicos que definieron una década: desde el terror slasher hasta la ciencia ficción más visionaria. Comparte tus reseñas, debate sobre directores y descubre joyas ocultas de los 80.
+                        </p>
+                        <button class="btn btn-primary" id="btn-show-topics" style="margin-top: 1.5rem; background: var(--bg-color); border-color: var(--neon-green); color: var(--neon-green); box-shadow: var(--green-glow);">
+                            Ver Todos los Tópicos
+                        </button>
+                    </div>
+                </header>
+
+                <div id="topics-container" style="display: none;">
+                    <header style="display: flex; justify-content: space-between; align-items: center;">
+                        <h2 style="font-size: 2.5rem;">Cartelera Completa</h2>
+                        <button class="btn btn-secondary" id="btn-back-to-landing">Volver al Inicio</button>
+                    </header>
+                    <div id="topics-list" class="topics-grid">
+                        <!-- Topics will be loaded here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- New Topic View -->
+            <section id="new-topic-view" style="display: none;">
+                <header>
+                    <h1>Nueva Reseña</h1>
+                </header>
+                <div class="auth-form" style="max-width: 600px;">
+                    <form id="topic-form">
+                        <div class="form-group">
+                            <label for="topic-title">Título de la Película</label>
+                            <input type="text" id="topic-title" required placeholder="Ej: Regreso al Futuro">
+                        </div>
+                        <div class="form-group">
+                            <label for="topic-category">Categoría / Curso</label>
+                            <input type="text" id="topic-category" required placeholder="Ej: Sci-Fi 80s">
+                        </div>
+                        <div class="form-group">
+                            <label for="topic-poster">URL del Poster (Imagen)</label>
+                            <input type="url" id="topic-poster" required placeholder="https://url-de-la-imagen.jpg">
+                        </div>
+                        <div class="form-group">
+                            <label for="topic-message">Mensaje / Reseña</label>
+                            <textarea id="topic-message" rows="5" required placeholder="Escribe tu opinión aquí..."></textarea>
+                        </div>
+                        <div style="display: flex; gap: 1rem;">
+                            <button type="button" class="btn btn-secondary" id="cancel-topic">Cancelar</button>
+                            <button type="submit" class="btn btn-primary">Publicar Tópico</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Edit Topic View -->
+            <section id="edit-topic-view" style="display: none;">
+                <header>
+                    <h1>Editar Reseña</h1>
+                </header>
+                <div class="auth-form" style="max-width: 600px;">
+                    <form id="edit-topic-form">
+                        <input type="hidden" id="edit-id">
+                        <div class="form-group">
+                            <label for="edit-topic-title">Título de la Película</label>
+                            <input type="text" id="edit-topic-title" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-topic-category">Categoría / Curso</label>
+                            <input type="text" id="edit-topic-category" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-topic-poster">URL del Poster (Imagen)</label>
+                            <input type="url" id="edit-topic-poster" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-topic-message">Mensaje / Reseña</label>
+                            <textarea id="edit-topic-message" rows="5" required></textarea>
+                        </div>
+                        <div style="display: flex; gap: 1rem;">
+                            <button type="button" class="btn btn-secondary" id="cancel-edit">Cancelar</button>
+                            <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+        <!-- Modal Popup for Guest Restriction -->
+        <div id="guest-modal" class="modal" style="display: none;">
+            <div class="modal-content glass-panel">
+                <span class="close-modal" id="close-modal">&times;</span>
+                <h2 style="color: var(--neon-pink); margin-bottom: 1.5rem;">ACCESO RESTRINGIDO</h2>
+                <p style="font-size: 1.1rem; margin-bottom: 2rem;">Debes iniciar sesión o registrarte para interactuar con esta sección del foro.</p>
+                <div style="display: flex; flex-direction: column; gap: 1rem;">
+                    <button class="btn btn-primary show-login-btn">Iniciar Sesión</button>
+                    <button class="btn btn-secondary show-register-btn" style="color: var(--neon-pink); border-color: var(--neon-pink);">Registrarse</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
